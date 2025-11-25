@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Тесты Гостехнадзора</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <h1>🔧 Админ-панель управления тестами</h1>
+            <div class="header-actions">
+                <a href="index.html" class="btn-back">← К тестам</a>
+                <span class="version-badge" id="currentVersion">v1.0.0</span>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="admin-nav">
+            <button class="nav-btn active" onclick="showSection('tests')">📝 Тесты</button>
+            <button class="nav-btn" onclick="showSection('upload')">📤 Загрузка</button>
+            <button class="nav-btn" onclick="showSection('version')">🔄 Версии</button>
+            <button class="nav-btn" onclick="showSection('stats')">📊 Статистика</button>
+            <button class="nav-btn" onclick="showSection('settings')">⚙️ Настройки</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <!-- Tests Management Section -->
+            <section id="testsSection" class="admin-section">
+                <h2>Управление тестами</h2>
+
+                <div class="tests-grid" id="testsGrid">
+                    <!-- Карточки тестов загружаются динамически -->
+                </div>
+
+                <div class="test-editor hidden" id="testEditor">
+                    <h3>Редактор теста</h3>
+                    <div class="editor-controls">
+                        <button onclick="closeEditor()" class="btn-ghost">Закрыть</button>
+                        <button onclick="saveTest()" class="btn-primary">Сохранить</button>
+                    </div>
+                    <div class="editor-content" id="editorContent">
+                        <!-- Редактор вопросов -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section id="uploadSection" class="admin-section hidden">
+                <h2>Загрузка новых тестов</h2>
+
+                <div class="upload-area">
+                    <h3>Конвертация HTML → JSON</h3>
+                    <p class="help-text">Загрузите HTML-файл теста для автоматической конвертации в JSON</p>
+
+                    <div class="file-upload">
+                        <input type="file" id="htmlFileInput" accept=".html" onchange="handleHTMLUpload(event)">
+                        <label for="htmlFileInput" class="upload-label">
+                            <span class="upload-icon">📁</span>
+                            <span>Выберите HTML файл</span>
+                        </label>
+                    </div>
+
+                    <div class="upload-preview hidden" id="uploadPreview">
+                        <h4>Предпросмотр:</h4>
+                        <div class="preview-info">
+                            <p>Файл: <strong id="fileName"></strong></p>
+                            <p>Вопросов найдено: <strong id="questionsFound">0</strong></p>
+                            <p>Тип теста: <strong id="testType"></strong></p>
+                        </div>
+                        <div class="preview-actions">
+                            <button onclick="convertToJSON()" class="btn-primary">Конвертировать в JSON</button>
+                            <button onclick="cancelUpload()" class="btn-ghost">Отмена</button>
+                        </div>
+                    </div>
+
+                    <div class="conversion-result hidden" id="conversionResult">
+                        <h4>✅ Конвертация завершена!</h4>
+                        <pre id="jsonPreview"></pre>
+                        <div class="result-actions">
+                            <button onclick="downloadJSON()" class="btn-primary">Скачать JSON</button>
+                            <button onclick="uploadToGitHub()" class="btn-secondary">Загрузить на GitHub</button>
+                            <button onclick="resetUpload()" class="btn-ghost">Новая конвертация</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upload-area">
+                    <h3>Прямая загрузка JSON</h3>
+                    <p class="help-text">Загрузите готовый JSON-файл теста</p>
+
+                    <div class="file-upload">
+                        <input type="file" id="jsonFileInput" accept=".json" onchange="handleJSONUpload(event)">
+                        <label for="jsonFileInput" class="upload-label">
+                            <span class="upload-icon">📄</span>
+                            <span>Выберите JSON файл</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Version Management Section -->
+            <section id="versionSection" class="admin-section hidden">
+                <h2>Управление версиями</h2>
+
+                <div class="version-info">
+                    <div class="info-card">
+                        <h3>Текущая версия</h3>
+                        <p class="version-number" id="appVersion">1.0.0</p>
+                        <p class="version-date" id="lastUpdate">25.11.2025</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Следующая версия</h3>
+                        <input type="text" id="newVersion" placeholder="1.0.1" class="version-input">
+                        <button onclick="incrementVersion()" class="btn-secondary">Автоинкремент</button>
+                    </div>
+                </div>
+
+                <div class="changelog-editor">
+                    <h3>Changelog</h3>
+                    <textarea id="changelogText" rows="6" placeholder="Что нового в этой версии?"></textarea>
+                </div>
+
+                <div class="version-actions">
+                    <button onclick="publishVersion()" class="btn-primary">📦 Опубликовать версию</button>
+                    <button onclick="previewChanges()" class="btn-secondary">👁️ Предпросмотр</button>
+                </div>
+
+                <div class="version-history">
+                    <h3>История версий</h3>
+                    <div id="versionHistory">
+                        <!-- История загружается динамически -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section id="statsSection" class="admin-section hidden">
+                <h2>Статистика использования</h2>
+
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h3>Всего тестов</h3>
+                        <p class="stat-number" id="totalTests">3</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Всего вопросов</h3>
+                        <p class="stat-number" id="totalQuestions">257</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Активных пользователей</h3>
+                        <p class="stat-number" id="activeUsers">-</p>
+                        <p class="stat-note">Недоступно на GitHub Pages</p>
+                    </div>
+                </div>
+
+                <div class="local-stats">
+                    <h3>Локальная статистика (из localStorage)</h3>
+                    <div id="localStatsContent">
+                        <!-- Статистика из браузера -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="admin-section hidden">
+                <h2>Настройки</h2>
+
+                <div class="settings-group">
+                    <h3>GitHub Pages</h3>
+                    <div class="setting-item">
+                        <label>Repository URL:</label>
+                        <input type="text" id="repoUrl" placeholder="https://github.com/username/repo"
+                            class="setting-input">
+                    </div>
+                    <div class="setting-item">
+                        <label>Branch:</label>
+                        <input type="text" id="repoBranch" value="main" class="setting-input">
+                    </div>
+                    <div class="setting-item">
+                        <label>GitHub Token (для автозагрузки):</label>
+                        <input type="password" id="githubToken" placeholder="ghp_..." class="setting-input">
+                        <p class="help-text">⚠️ Токен хранится только в вашем браузере</p>
+                    </div>
+                    <button onclick="saveSettings()" class="btn-primary">Сохранить настройки</button>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Кэш и данные</h3>
+                    <button onclick="clearCache()" class="btn-secondary">🗑️ Очистить кэш</button>
+                    <button onclick="exportData()" class="btn-secondary">💾 Экспортировать данные</button>
+                    <button onclick="importData()" class="btn-secondary">📥 Импортировать данные</button>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Инструкции по деплою</h3>
+                    <div class="instructions">
+                        <h4>Шаг 1: Создайте репозиторий на GitHub</h4>
+                        <p>Создайте новый публичный репозиторий для тестов</p>
+
+                        <h4>Шаг 2: Загрузите файлы</h4>
+                        <p>Скопируйте все файлы из папки <code>pwa-tests</code> в репозиторий</p>
+
+                        <h4>Шаг 3: Включите GitHub Pages</h4>
+                        <p>Settings → Pages → Source: main branch → Save</p>
+
+                        <h4>Шаг 4: Готово!</h4>
+                        <p>Ваше приложение будет доступно по адресу:<br>
+                            <code>https://username.github.io/repo-name/</code>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

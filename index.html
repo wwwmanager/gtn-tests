@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Тесты для инспекторов гостехнадзора">
+  <meta name="theme-color" content="#2962ff">
+  <title>Тесты Гостехнадзора</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- Update Banner -->
+  <div id="updateBanner" class="update-banner hidden">
+    <div class="update-content">
+      <span>📦 Доступно обновление тестов!</span>
+      <button onclick="updateApp()" class="btn-primary">Обновить</button>
+      <button onclick="dismissUpdate()" class="btn-ghost">Позже</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <h1>🚜 Тесты Гостехнадзора</h1>
+      <p>Подготовка инспекторов</p>
+      <div class="header-info">
+        <span id="appVersion" class="version-badge">v1.0.0</span>
+        <span id="offlineStatus" class="status-badge">🌐 Онлайн</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Test Selection -->
+    <section id="testSelection" class="test-selection">
+      <h2>Выберите тест</h2>
+      <div class="test-cards" id="testCards">
+        <!-- Карточки тестов загружаются динамически -->
+      </div>
+    </section>
+
+    <!-- Test Interface -->
+    <section id="testInterface" class="test-interface hidden">
+      <div class="test-header">
+        <button onclick="exitTest()" class="btn-back">← Назад</button>
+        <h2 id="testTitle"></h2>
+        <div class="test-controls">
+          <div class="mode-tabs">
+            <button id="tabTraining" class="tab active" onclick="switchMode('training')">Обучение</button>
+            <button id="tabExam" class="tab" onclick="switchMode('exam')">Экзамен</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Training Mode Controls -->
+      <div id="trainingControls" class="controls">
+        <button onclick="checkAnswers()" class="btn-primary">Проверить ответы</button>
+        <button onclick="showCorrectAnswers()" class="btn-secondary">Показать правильные</button>
+        <button onclick="resetTest()" class="btn-ghost">Сбросить</button>
+        <div class="score" id="score">Счёт: 0 / 0</div>
+      </div>
+
+      <!-- Exam Mode Controls -->
+      <div id="examControls" class="controls hidden">
+        <div class="exam-settings">
+          <label>Вопросов: <input type="number" id="examCount" min="10" max="100" value="20"></label>
+          <label>Время (мин): <input type="number" id="examTime" min="0" max="120" value="20"></label>
+          <label>Порог (%): <input type="number" id="passPercent" min="50" max="100" value="80"></label>
+        </div>
+        <button onclick="startExam()" id="startExamBtn" class="btn-primary">Начать экзамен</button>
+        <button onclick="finishExam()" id="finishExamBtn" class="btn-secondary hidden">Завершить</button>
+        <button onclick="exitExam()" id="exitExamBtn" class="btn-ghost hidden">Выйти</button>
+        <div id="timer" class="timer hidden">⏱ 00:00</div>
+        <div class="score" id="examScore">Счёт: 0 / 0</div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="questions-container">
+        <!-- Вопросы загружаются динамически -->
+      </div>
+    </section>
+
+    <!-- Statistics -->
+    <section id="statistics" class="statistics hidden">
+      <h2>📊 Статистика</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Всего попыток</h3>
+          <p id="totalAttempts">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Средний балл</h3>
+          <p id="avgScore">0%</p>
+        </div>
+        <div class="stat-card">
+          <h3>Лучший результат</h3>
+          <p id="bestScore">0%</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <!-- <footer class="footer">
+    <div class="container">
+      <p>© 2025 Тесты Гостехнадзора | <a href="admin.html">Админ-панель</a></p>
+      <p class="footer-note">PWA версия - работает офлайн</p>
+    </div>
+  </footer> -->
+
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(reg => console.log('Service Worker зарегистрирован'))
+          .catch(err => console.error('Ошибка регистрации SW:', err));
+      });
+    }
+  </script>
+</body>
+
+</html>

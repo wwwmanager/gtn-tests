@@ -1,0 +1,68 @@
+{
+    "version": "1.0.0",
+    "lastUpdate": "2025-11-25T13:55:00+05:00",
+    "changelog": [
+        "Первая версия PWA приложения",
+        "Конвертация тестов из HTML в JSON",
+        "Добавлен офлайн-режим"
+    ],
+    "tests": {
+        "test_796": {
+            "id": "test_796",
+            "title": "Правила допуска к управлению самоходными машинами (ПП РФ №796)",
+            "description": "94 вопроса по правилам выдачи удостоверений тракториста-машиниста",
+            "version": "1.0.0",
+            "questionsCount": 94,
+            "categories": [
+                "A I",
+                "A II",
+                "A III",
+                "A IV",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+            ],
+            "file": "./data/tests/test_796.json",
+            "hash": "796abc123",
+            "enabled": true
+        },
+        "test_1013": {
+            "id": "test_1013",
+            "title": "Правила технического осмотра самоходных машин (ПП РФ №1013)",
+            "description": "83 вопроса по процедуре и требованиям ТО",
+            "version": "1.0.0",
+            "questionsCount": 83,
+            "categories": [
+                "Общие положения",
+                "Процедура ТО",
+                "Требования безопасности"
+            ],
+            "file": "./data/tests/test_1013.json",
+            "hash": "1013def456",
+            "enabled": true
+        },
+        "test_1507": {
+            "id": "test_1507",
+            "title": "Правила государственной регистрации самоходных машин (ПП РФ №1507)",
+            "description": "80 вопросов по регистрации техники",
+            "version": "1.0.0",
+            "questionsCount": 80,
+            "categories": [
+                "Регистрация",
+                "Документы",
+                "Знаки ТРАНЗИТ"
+            ],
+            "file": "./data/tests/test_1507.json",
+            "hash": "1507ghi789",
+            "enabled": true
+        }
+    },
+    "features": {
+        "offlineMode": true,
+        "examMode": true,
+        "statistics": true,
+        "autoUpdate": true
+    }
+}
